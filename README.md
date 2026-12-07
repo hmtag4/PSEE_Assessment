@@ -4,11 +4,14 @@ This assessment consists in a write-up following the Introdcution, Methods, Resu
 
 Contents:
 
-Should contain:
 
 Rscript: Script1_Overview and Script2_graphs
-Excel files: original files and modififed ones to be usable in Rstudio
+Excel files: original files and modified ones to be usable in Rstudio
 (there is a list of those used in rstufio in the first rscript file)
+
+(Also contains the graphs produced in rstudio as they were saved in the same folder, not all are necessarily used )
+
+
 
 Standards used in the study:
 
