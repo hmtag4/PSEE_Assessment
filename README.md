@@ -5,7 +5,8 @@ This assessment consists in a write-up following the Introdcution, Methods, Resu
 Contents:
 
 
-Rscript: Script1_Overview and Script2_graphs
+Rscript: Script1_Overview and Script2_graphs . These are where the code for the graphs in the result section are written.
+
 Excel files: original files and modified ones to be usable in Rstudio
 (there is a list of those used in rstufio in the first rscript file)
 
