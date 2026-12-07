@@ -20,5 +20,4 @@ Darwin core / GBIF IPT Sampling Event template; GBIF Backbone taxonomy; JNCC Gui
 
 
 GenAI use: 
-GenerativeAI was used to estimate habitat percentages, to organise and order written notes, to check for spelling mistakes
-and to check when code was not running properly. 
+AI was used in accordance to the assessment regulations: to estimate habitat percentages during the field trip at Arran, to organise and order written notes, to check for spelling mistakes and to check when code was not running properly. 
