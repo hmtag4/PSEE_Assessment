@@ -7,10 +7,11 @@ Contents:
 
 Rscript: Script1_Overview and Script2_graphs . These are where the code for the graphs in the result section are written.
 
-Excel files: original files and modified ones to be usable in Rstudio
-(there is a list of those used in rstufio in the first rscript file)
+Raw_Data_Excel: original files of all the data collected during hte fieldtrip for every group
 
-(Also contains the graphs produced in rstudio as they were saved in the same folder, not all are necessarily used )
+CSV_for_R: Extracted pages from the raw dta so they are usable in R as a single sheet and in CSV format
+
+Graphs_Figures: Contains graphs created in Rstudio and QGIS used in the results section of teh report. (Some were not used and are wrong.)
 
 
 
@@ -20,4 +21,4 @@ Darwin core / GBIF IPT Sampling Event template; GBIF Backbone taxonomy; JNCC Gui
 
 
 GenAI use: 
-AI was used in accordance to the assessment regulations: to estimate habitat percentages during the field trip at Arran, to organise and order written notes, to check for spelling mistakes and to check when code was not running properly. 
+AI was used in accordance to the assessment regulations: to estimate habitat percentages during the field trip at Arran (by the vegetation and terrestrial invertebrate group), to organise and order written notes, to check for spelling mistakes and sentence clarity, to check for mistakes when code was not running properly and explain how certain line codes worked. 
