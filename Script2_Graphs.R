@@ -1,6 +1,9 @@
 #GRAPHS
 
 
+#This rscript included how the graphs/ figures were coded
+
+
 #recap: 
 
 #PHASE1
@@ -521,3 +524,55 @@ ggplot(mam_v, aes(y = ScientificName, fill = hillside)) +
 #Much better i guess??
 #shows well teh detection (little) 
 #but it is presence!! not abundance 
+
+# Other graph insect + moths +  ==========
+
+#want to plot which moth and other species appear on which hillside 
+#so using only both moth smapling events
+#all species excluding spiders (becauseonly order level)
+
+library(stringr)
+
+cols <- c(North = "#0072B2", South = "#E69F00")
+
+ins <- read.csv("R_Insects_2.csv")
+
+# need to turn all the blank cells into NA insted
+ins$eventID[ins$eventID == ""] <- NA
+ins <- fill(ins, eventID, .direction = "down")
+
+# selceting now the 2 moth trap events only
+trap <- subset(ins, grepl("-MT-", eventID))
+trap$hillside <- ifelse(substr(trap$eventID, 1, 2) == "NS", "North", "South")
+trap$n <- as.numeric(trap$organismQuantity)
+
+# names -> what names to keep
+trap$taxon <- word(trimws(trap$scientificName), 1, 2)
+
+# removing all the spiders
+trap <- subset(trap, !(taxon %in% c("Arachnida", "Aranae", "Araneae")))
+
+# lets see whats left in the tablke now
+table(trap$hillside)
+#North South 
+#27    11
+sort(unique(trap$taxon))
+
+#PLot: 
+
+trap_sum <- trap %>% group_by(hillside, taxon) %>% summarise(count = sum(n, na.rm = TRUE))
+
+ggplot(trap_sum, aes(x = count, y = reorder(taxon, count), fill = hillside)) +
+  geom_col(position = position_dodge(preserve = "single"), colour = "black") +
+  scale_fill_manual(values = cols) +
+  scale_x_continuous(breaks = seq(0, 35, 5)) +
+  labs(x = "Number of individuals in the trap", y = "Taxon", fill = "Hillside") +
+  theme_bw() +
+  theme(axis.text.y = element_text(face = "italic"))
+ggsave("fig_moth_trap_insects.png", width = 16, height = 18, units = "cm")
+
+
+
+
+
+
