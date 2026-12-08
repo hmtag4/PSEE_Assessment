@@ -376,7 +376,7 @@ ggplot(bats, aes(x = genus, fill = hillside)) +
   labs(x = "Genus", y = "Recording events with detection of a bat", fill = "Hillside") +
   theme_bw()
 
-OTHER 
+#OTHER 
 
 ggplot(bats, aes(x = hillside, fill = genus)) +
   geom_bar(position = "stack", colour = "black") +
@@ -506,33 +506,10 @@ ggplot(mam, aes(x = ScientificName, fill = hillside)) +
 #mmm does not make sense displaying it as a boxplot actually
 
 #other idea, table?? bc so littel data 
-mam <- read.csv("R_Mammals_2.csv")
-mam$hillside <- ifelse(substr(mam$eventID, 1, 2) == "NS", "North", "South")
-
-mam_v <- distinct(mam, hillside, eventID, ScientificName, Common.Name)
-
-tab <- mam_v %>%
-  count(Common.Name, ScientificName, hillside) %>%
-  pivot_wider(names_from = hillside, values_from = n, values_fill = 0)
-tab
-## A tibble: 3 × 4
-#Common.Name      ScientificName     South North
-#<chr>            <chr>              <int> <int>
- # 1 Domesticated Cat "Felis catus"          1     0
-#2 Red Deer         "Cervus elaphus "      1     5
-#3 Red Squirrel     "Sciurus vulgaris"     0     2
 
 
 #what about a plot?
-counts <- mam_v %>% count(hillside, ScientificName)
 
-ggplot(counts, aes(x = hillside, y = ScientificName, size = n, colour = hillside)) +
-  geom_point() +
-  scale_colour_manual(values = cols) +
-  scale_size_continuous(range = c(3, 10), breaks = 1:max(counts$n)) +
-  labs(x = "Hillside", y = "Species", size = "Number of detections") +
-  guides(colour = "none") +
-  theme_bw()
 #MEH
 
 #with bars?
