@@ -85,7 +85,7 @@ library(ggplot2)
 #See new script 2 for graph code
 
 
-#Lets get you uploaded to github!
+#gettin the project uploaded to github:
 usethis::use_git()
 usethis::use_github()
 

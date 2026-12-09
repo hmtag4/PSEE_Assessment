@@ -48,7 +48,7 @@ summary(R_Veg_North_Occ)
 #a -> trying to fix the data mistakes 
 #we need: habitat, richness. top species and rhododendron
 #the columns of interest: "hillside", "eventID", "Habitat.type", "Phase.1.Habitat.Code..JNCC.", "scientificName"
-#easier if i create south and north bc we already have separate files for them but names are long
+#easier to create south and north bc we already have separate files for them but names are long
 south <- read.csv("R_Veg_South_Occ.csv")
 north <- read.csv("R_Veg_North_Occ.csv")
 south$hillside <- "South"
@@ -59,19 +59,19 @@ keep  <- c("hillside", "eventID", "Habitat.type", "Phase.1.Habitat.Code..JNCC.",
 veg   <- rbind(south[, keep], north[, keep])
 names(veg) <- c("hillside", "eventID", "habitat", "code", "species")
 
-#we dont want the stray species!
-#find a way to remove blank cells!!
-#google suggested this command : trimwms
+#we dont want the stray species
+#find a way to remove blank cells
+#can use trimwms
 #= Removes leading and/or trailing whitespace from character strings.
 
 veg$species <- trimws(veg$species)  
-?trimwms #uhh nothing shows up but i think it worked? 
+?trimwms # nothing shows up but it worked? 
 #and now to remove the Bog type of the type...
-#tolower() turns upper case into lower case!!
+#tolower() turns upper case into lower case
 veg$habitat <- tolower(trimws(veg$habitat)) #bc before it was"Wet Mod Bog" vs "wet mod bog"
 veg$class   <- substr(trimws(veg$code), 1, 1)   # first letter = class A-E
 
-# There are some typos too...
+# There are some typos, fixing:
 sort(unique(veg$species))
 veg$species[grepl("rhodod", veg$species, ignore.case = TRUE)] <- "Rhododendron ponticum"
 
@@ -81,8 +81,8 @@ veg$species[grepl("rhodod", veg$species, ignore.case = TRUE)] <- "Rhododendron p
 
 locations <- distinct(veg, hillside, eventID, class) #trying to add only one row at each location sampling site!    
 
-#see geom slides!!
-#can use same colours as in QGIS for habitats yay!!
+#see geom slides
+#can use same colours as in QGIS for habitats
 ggplot(locations, aes(x = hillside, fill = class)) + #we want the 
   geom_bar(position = "fill", colour = "black") +
   scale_fill_manual(values = c(A = "#009E73", B = "#F0E442", C = "#D55E00", #kept forgetting the right letters(dont use the speicific ones instead?)
@@ -92,15 +92,15 @@ ggplot(locations, aes(x = hillside, fill = class)) + #we want the
 
 ggsave("fig_habitat.png", width = 12, height = 10, units = "cm")
 
-#it finally works...
+#it finally works
 
 
 
 
 #Graph 2: Plant species per recording location -------
 
-#we want: hillside again (south and north); teh event IDs; and then the specific number of species!
-#use boxplot to shoiw this? similar to graph 1 
+#we want: hillside again (south and north); teh event IDs; and then the specific number of species
+#use boxplot to show this? similar to graph 1 
 #had to check where to use group_by() + summarise()
 
 
@@ -116,7 +116,7 @@ ggplot(plant_species, aes(x = hillside, y = species, colour = hillside)) +
   geom_jitter(width = 0.3, alpha = 0.3) +
   scale_colour_manual(values = cols) +
   labs(x = "Hillside", y = "Plant species per sampling event") +
-  theme_bw() + theme(legend.position = "none") #IT WORKED!!
+  theme_bw() + theme(legend.position = "none") #IT WORKED
 
 ggsave("fig_richness.png", width = 12, height = 10, units = "cm")
 
@@ -160,7 +160,7 @@ ggsave("fig_top_species.png", width = 14, height = 10, units = "cm")
 
 str()
 
-#abandon -> there is no rhododendron on the North hillside!!!!
+#abandon -> there is no rhododendron on the North hillside
 
 
 #BES ---------
@@ -200,8 +200,8 @@ ggplot(pts, aes(x = hillside, y = total, colour = hillside)) +
   theme_bw() + theme(legend.position = "none")
 
 #it looks very strange because of outliers
-#SHould either remove them? 
-#looking at the dataset:
+#Should either remove them? 
+#looking at the data set:
 #or could modify y scale ???
 #had to google this: use "outlier, shape =NA
 
@@ -319,7 +319,7 @@ ggplot(pc_birds, aes(x = hillside, y = species, colour = hillside)) +
   labs(x = "Hillside", y = "Bird species per 10-minute point count") +
   theme_bw() + theme(legend.position = "none")
 
-#problem pojknt counts only on the soiuth side? 
+#problem point counts only on the south side? 
 
 
 
@@ -388,7 +388,7 @@ ggplot(bats, aes(x = hillside, fill = genus)) +
   theme_bw()
 
 
-#WAIT above i didnt not account for typos!!!
+#WAIT above i did not account for typos
 #here:
 bats <- bb %>% filter(class == "Mammalia", method == "AudioMoth")
 bats$genus <- sub(" .*", "", bats$scientificName)
@@ -416,7 +416,7 @@ ggplot(bats, aes(x = hillside, fill = genus)) +
   theme_bw()
 
 
-#mmm so so many typos..
+#more typos to fix
 #Lets try to fix this: 
 
 
@@ -434,11 +434,11 @@ bats %>% count(genus, species)
 bats$species[grepl("^pyg", bats$species, ignore.case = TRUE)] <- "pygmaeus"
 bats$species[grepl("^pipi", bats$species, ignore.case = TRUE)] <- "pipistrellus"
 
-#i want both gernus and species to appear not jsut the genus
+#i want both genus and species to appear not just the genus
 #(that is what has caused some problems in the graph too)
-#lets try with the command paste (see in onenot the command description)
+#lets try with the command paste (see in one not the command description)
 
-bats$taxon <- paste(bats$genus, tolower(bats$species))      # for ecxample "Pipistrellus pygmaeus"
+bats$taxon <- paste(bats$genus, tolower(bats$species))      # for example "Pipistrellus pygmaeus"
 
 bats <- distinct(bats, hillside, eventID, taxon)
 
@@ -453,7 +453,7 @@ ggplot(bats, aes(x = hillside, fill = taxon)) +
 
 
 
-#OPTION 2 USE THIS ONE!!!!!
+#OPTION 2 USE THIS ONE
 ggplot(bats, aes(y = taxon, fill = hillside)) +
   geom_bar(position = "dodge", colour = "black") +
   scale_fill_manual(values = cols) +
@@ -488,7 +488,7 @@ ggplot(bats, aes(y = taxon, fill = hillside)) +
   theme(axis.text.y = element_text(face = "italic"))
 ggsave("fig_bats.png", width = 16, height = 12, units = "cm")
 
-#SUCCESSSSS!!!
+#it worked, great!
 
 
 #Graph 9 - mammals (barplot) -------
@@ -506,14 +506,14 @@ ggplot(mam, aes(x = ScientificName, fill = hillside)) +
   theme_bw() +
   theme(axis.text.x = element_text(angle = 270, vjust = 0.2, hjust = 0))
 
-#mmm does not make sense displaying it as a boxplot actually
+#actually does not make sense displaying it as a boxplot actually
 
-#other idea, table?? bc so littel data 
+#other idea, table? bc so little data 
 
 
 #what about a plot?
 
-#MEH
+#no
 
 #with bars?
 ggplot(mam_v, aes(y = ScientificName, fill = hillside)) +
@@ -521,15 +521,15 @@ ggplot(mam_v, aes(y = ScientificName, fill = hillside)) +
   scale_fill_manual(values = cols) +
   labs(x = "Detections (presence) of mammal", y = "Species detected (presence)", fill = "Hillside") +
   theme_bw()
-#Much better??
-#shows well teh detection (little) 
+#Much bette, not really
+#shows well the detection (little) 
 #but it is presence!! not abundance 
 
 # Other graph insect + moths +  ==========
 
 #want to plot which moth and other species appear on which hillside 
-#so using only both moth smapling events
-#all species excluding spiders (becauseonly order level)
+#so using only both moth sampling events
+#all species excluding spiders (because only order level)
 
 library(stringr)
 
@@ -572,7 +572,7 @@ ggplot(trap_sum, aes(x = count, y = reorder(taxon, count), fill = hillside)) +
 ggsave("fig_moth_trap_insects.png", width = 16, height = 18, units = "cm")
 
 
-
+#END
 
 
 
