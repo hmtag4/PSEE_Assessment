@@ -4,7 +4,7 @@
 #This rscript included how the graphs/ figures were coded
 
 
-#recap: 
+#recap of ideas for graphs 
 
 #PHASE1
 #1: Habitat class veg group (both hillsides) -> boxplot 
@@ -92,7 +92,7 @@ ggplot(locations, aes(x = hillside, fill = class)) + #we want the
 
 ggsave("fig_habitat.png", width = 12, height = 10, units = "cm")
 
-#yay it wokrs ok finalllyyyy
+#it finally works...
 
 
 
@@ -521,7 +521,7 @@ ggplot(mam_v, aes(y = ScientificName, fill = hillside)) +
   scale_fill_manual(values = cols) +
   labs(x = "Detections (presence) of mammal", y = "Species detected (presence)", fill = "Hillside") +
   theme_bw()
-#Much better i guess??
+#Much better??
 #shows well teh detection (little) 
 #but it is presence!! not abundance 
 

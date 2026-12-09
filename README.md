@@ -7,11 +7,13 @@ Contents:
 
 Rscript: Script1_Overview and Script2_graphs . These are where the code for the graphs in the result section are written.
 
-Raw_Data_Excel: original files of all the data collected during hte fieldtrip for every group
+Raw_Data_Excel: original files of all the data collected during the field trip for every group
 
-CSV_for_R: Extracted pages from the raw dta so they are usable in R as a single sheet and in CSV format
+CSV_for_R: Extracted pages from the raw data so they are usable in R as a single sheet and in CSV format
 
-Graphs_Figures: Contains graphs created in Rstudio and QGIS used in the results section of teh report. (Some were not used and are wrong.)
+Graphs_Figures: Contains graphs created in Rstudio and QGIS used in the results section of the report. (Some were not used and are wrong.)
+
+R_Code_Appendix: shows the appendix of libraries and main function used in R for the project
 
 
 
